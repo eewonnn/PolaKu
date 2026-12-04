@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PolaKu</title>
+<meta name="description" content="PolaKu: belajar pola bilangan dan bilangan kuadrat, lengkap dengan kuis dan peringkat.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PolaKu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript>PolaKu membutuhkan JavaScript agar bisa dipakai.</noscript>
+
+<!-- 1. LAYAR AWAL -->
+<section id="awal" class="layar awal">
+  <div class="awal-isi">
+    <svg class="logo" width="96" height="96" viewBox="0 0 88 88" role="img" aria-label="Logo PolaKu: titik 4 kali 4 dengan satu sisi berwarna"><circle cx="11" cy="11" r="8" fill="#111111"/><circle cx="33" cy="11" r="8" fill="#111111"/><circle cx="55" cy="11" r="8" fill="#111111"/><circle cx="77" cy="11" r="8" fill="#ff5a1f"/><circle cx="11" cy="33" r="8" fill="#111111"/><circle cx="33" cy="33" r="8" fill="#111111"/><circle cx="55" cy="33" r="8" fill="#111111"/><circle cx="77" cy="33" r="8" fill="#ff5a1f"/><circle cx="11" cy="55" r="8" fill="#111111"/><circle cx="33" cy="55" r="8" fill="#111111"/><circle cx="55" cy="55" r="8" fill="#111111"/><circle cx="77" cy="55" r="8" fill="#ff5a1f"/><circle cx="11" cy="77" r="8" fill="#ff5a1f"/><circle cx="33" cy="77" r="8" fill="#ff5a1f"/><circle cx="55" cy="77" r="8" fill="#ff5a1f"/><circle cx="77" cy="77" r="8" fill="#ff5a1f"/></svg>
+    <h1 class="judul">PolaKu</h1>
+    <p class="hak">copyright @erwnhdyat</p>
+  </div>
+  <button class="btn utama blok" id="btnMulai" type="button">Mulai</button>
+</section>
+
+<!-- 2. MASUK -->
+<section id="login" class="layar" hidden>
+  <header class="atas"><span class="merk">PolaKu</span></header>
+  <div class="bagian">
+    <p class="label">Siswa</p>
+    <div class="isi">
+      <label for="namaSiswa">Nama lengkap</label>
+      <input id="namaSiswa" type="text" maxlength="40" autocomplete="name">
+      <button class="btn utama blok" id="masukSiswa" type="button">Mulai belajar</button>
+    </div>
+  </div>
+  <div class="bagian">
+    <p class="label">Guru</p>
+    <div class="isi">
+      <label for="pin">PIN guru</label>
+      <input id="pin" type="password" autocomplete="off">
+      <button class="btn blok" id="masukGuru" type="button">Lihat nilai siswa</button>
+    </div>
+  </div>
+  <p id="pesan" role="alert"></p>
+</section>
+
+<!-- 3. TAMPILAN SISWA -->
+<section id="siswa" class="layar" hidden>
+  <header class="atas">
+    <span class="merk">PolaKu</span>
+    <span class="sapa"><span id="sapa"></span> <button class="btn kecil" id="keluarSiswa" type="button">Keluar</button></span>
+  </header>
+
+  <div class="bagian">
+    <p class="label">01 · Materi</p>
+    <div class="isi">
+      <details open><summary>Apa itu pola bilangan?</summary><div>
+        <p>Pola bilangan adalah susunan bilangan yang mengikuti aturan tertentu. Setiap bilangan dalam pola disebut suku. Suku ke-n ditulis <span class="m">Uₙ</span>.</p>
+        <p>Contoh: 2, 4, 6, 8, … punya aturan “tambah 2”, sehingga <span class="m">Uₙ = 2n</span>.</p></div></details>
+      <details><summary>Jenis-jenis pola bilangan</summary><div>
+        <p><b>Ganjil:</b> 1, 3, 5, 7, … dengan <span class="m">Uₙ = 2n − 1</span>.</p>
+        <p><b>Genap:</b> 2, 4, 6, 8, … dengan <span class="m">Uₙ = 2n</span>.</p>
+        <p><b>Segitiga:</b> 1, 3, 6, 10, … dengan <span class="m">Uₙ = n(n + 1)/2</span>.</p>
+        <p><b>Persegi panjang:</b> 2, 6, 12, 20, … dengan <span class="m">Uₙ = n(n + 1)</span>.</p>
+        <p><b>Persegi (kuadrat):</b> 1, 4, 9, 16, … dengan <span class="m">Uₙ = n²</span>.</p>
+        <p><b>Fibonacci:</b> 1, 1, 2, 3, 5, 8, … setiap suku adalah jumlah dua suku sebelumnya.</p></div></details>
+      <details><summary>Bilangan kuadrat</summary><div>
+        <p>Bilangan kuadrat (kuadrat sempurna) adalah hasil perkalian suatu bilangan bulat dengan dirinya sendiri, yaitu <span class="m">n² = n × n</span>. Contoh: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100.</p>
+        <p>Lawannya adalah akar kuadrat: <span class="m">√49 = 7</span> karena <span class="m">7² = 49</span>.</p></div></details>
+      <details><summary>Sifat menarik bilangan kuadrat</summary><div>
+        <p>Angka satuan bilangan kuadrat hanya mungkin 0, 1, 4, 5, 6, atau 9.</p>
+        <p>Jumlah n bilangan ganjil pertama selalu n². Contoh: 1 + 3 + 5 + 7 = 16 = 4².</p>
+        <p>Selisih dua kuadrat berurutan adalah bilangan ganjil: 25 − 16 = 9.</p></div></details>
+    </div>
+  </div>
+
+  <div class="bagian">
+    <p class="label">02 · Coba sendiri</p>
+    <div class="isi">
+      <label for="jenis">Jenis pola</label>
+      <select id="jenis">
+        <option value="kuadrat">Persegi (bilangan kuadrat)</option>
+        <option value="ganjil">Ganjil</option>
+        <option value="genap">Genap</option>
+        <option value="segitiga">Segitiga</option>
+        <option value="persegipanjang">Persegi panjang</option>
+        <option value="fibonacci">Fibonacci</option>
+      </select>
+      <label for="n">Suku ke-<span id="nv">4</span></label>
+      <input id="n" type="range" min="1" max="10" value="4">
+      <svg id="viz" class="viz" viewBox="0 0 260 260" role="img" aria-label="Visualisasi titik pola bilangan"></svg>
+      <p id="cap" class="meta"></p>
+      <p id="rumus" aria-live="polite"></p>
+      <div id="terms" class="terms" aria-label="Delapan suku pertama"></div>
+    </div>
+  </div>
+
+  <div class="bagian">
+    <p class="label">03 · Pilih model kuis</p>
+    <div class="isi"><div id="qbox"></div></div>
+  </div>
+
+  <div class="bagian">
+    <p class="label">04 · Peringkat</p>
+    <div class="isi">
+      <label for="katSiswa">Kategori</label>
+      <select id="katSiswa"></select>
+      <p class="meta">Menampilkan 10 teratas. Posisimu tetap ditampilkan.</p>
+      <p id="rankStatus" class="meta"></p>
+      <div class="tw"><table>
+        <thead><tr><th>#</th><th>Nama</th><th id="thSiswa">Rata-rata</th><th>Percobaan</th></tr></thead>
+        <tbody id="rankSiswa"></tbody>
+      </table></div>
+      <button class="btn" id="muatRank" type="button">Muat ulang peringkat</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TAMPILAN GURU -->
+<section id="guru" class="layar" hidden>
+  <header class="atas">
+    <span class="merk">PolaKu</span>
+    <span class="sapa">Mode guru <button class="btn kecil" id="keluarGuru" type="button">Keluar</button></span>
+  </header>
+
+  <div class="bagian">
+    <p class="label">Peringkat siswa</p>
+    <div class="isi">
+      <label for="modeRank">Kategori</label>
+      <select id="modeRank"></select>
+      <div class="tw"><table>
+        <thead><tr><th>#</th><th>Nama</th><th id="thNilai">Rata-rata</th><th>Percobaan</th></tr></thead>
+        <tbody id="rank"></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="bagian">
+    <p class="label">Hasil kuis siswa</p>
+    <div class="isi">
+      <p id="stat"></p>
+      <div class="tw"><table class="lebar">
+        <thead><tr><th>Nama</th><th>Model kuis</th><th>Skor</th><th>Nilai</th><th>Waktu</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table></div>
+      <div class="aksi">
+        <button class="btn" id="muat" type="button">Muat ulang</button>
+        <button class="btn" id="cetak" type="button">Cetak / simpan PDF</button>
+        <button class="btn" id="hapus" type="button">Hapus semua data</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

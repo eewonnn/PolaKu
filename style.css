@@ -1,0 +1,95 @@
+/* PolaKu - gaya "editorial": putih, hitam, satu warna aksen oranye.
+   Bagian: 1) Dasar  2) Layar awal  3) Bagian dan formulir  4) Kuis  5) Tabel  6) Cetak */
+
+/* 1) Dasar */
+:root{
+  --ink:#111; --paper:#fff; --muted:#555; --accent:#ff5a1f;
+  --ok:#0b6b3a; --bad:#b3261e; --okbg:#d9f2e3; --badbg:#fde1de;
+  --font:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.6 var(--font);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+p{margin:0 0 10px}
+.layar{max-width:560px;margin:0 auto;padding:20px 20px 72px}
+.sr{position:absolute;left:-9999px}
+.meta{color:var(--muted);font-size:.9rem}
+
+/* 2) Layar awal dan bilah atas */
+.awal{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:32px}
+.awal-isi{flex:1;display:flex;flex-direction:column;justify-content:center}
+.judul{font-size:clamp(3.4rem,18vw,5.5rem);font-weight:700;letter-spacing:-.04em;line-height:.95;margin:24px 0 10px}
+.hak{font-size:.8rem;letter-spacing:.04em;color:var(--muted);margin:0}
+.atas{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.merk{font-size:1.9rem;font-weight:700;letter-spacing:-.03em}
+.sapa{display:flex;align-items:center;gap:10px;color:var(--muted);text-align:right}
+
+/* 3) Bagian, formulir, tombol */
+.bagian{margin-top:32px}
+.label{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.isi{border-top:2px solid var(--ink);padding-top:12px}
+label{display:block;font-weight:500;margin:12px 0 4px}
+select,input[type=text],input[type=password],input[type=number]{
+  width:100%;min-height:48px;padding:10px 12px;font:inherit;color:inherit;background:#fff;
+  border:2px solid var(--ink);border-radius:0}
+input[type=number]{width:8rem}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.btn{font:inherit;font-weight:700;min-height:48px;padding:10px 20px;color:var(--ink);background:#fff;
+  border:2px solid var(--ink);border-radius:0;cursor:pointer}
+.btn:active{transform:translate(1px,1px)}
+.btn.utama{background:var(--accent)}
+.btn.kecil{min-height:44px;padding:6px 14px}
+.btn.blok{display:block;width:100%;margin-top:14px}
+.aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#pesan{margin-top:20px;min-height:1.6em;font-weight:700;color:var(--bad)}
+details{border-bottom:1px solid var(--ink)}
+summary{display:flex;justify-content:space-between;gap:12px;padding:14px 0;font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400}
+details[open] summary::after{content:"\2212"}
+details>div{padding-bottom:6px}
+.m{background:#ffe9df;padding:1px 6px;white-space:nowrap}
+.viz{display:block;width:100%;max-width:300px;margin:16px 0 8px}
+.viz .d{fill:var(--ink)}
+.viz .h{fill:var(--accent)}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.terms span{border:2px solid var(--ink);padding:2px 10px}
+.terms .on{background:var(--accent);font-weight:700}
+
+/* 4) Kuis */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{font:inherit;font-weight:700;text-align:left;min-height:84px;padding:14px;color:var(--ink);
+  background:#fff;border:2px solid var(--ink);border-radius:0;cursor:pointer}
+.mode span{display:block;margin-top:4px;font-weight:400;font-size:.85rem;color:var(--muted)}
+.mode:hover,.mode:focus-visible{background:var(--accent)}
+.mode:hover span,.mode:focus-visible span{color:var(--ink)}
+.qt{font-size:1.15rem;font-weight:700}
+.opt{display:block;width:100%;margin:0 0 8px;padding:12px 14px;font:inherit;text-align:left;color:var(--ink);
+  background:#fff;border:2px solid var(--ink);border-radius:0;cursor:pointer}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.fb-ok{color:var(--ok);font-weight:700}
+.fb-bad{color:var(--bad);font-weight:700}
+.fb-ok span,.fb-bad span{color:var(--ink);font-weight:400}
+.skor{font-size:2rem;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:4px 0 12px}
+
+/* 5) Tabel */
+.tw{overflow-x:auto;margin:10px 0}
+table{width:100%;border-collapse:collapse}
+table.lebar{min-width:480px}
+th{padding:8px 6px;font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);text-align:left;border-bottom:2px solid var(--ink)}
+td{padding:10px 6px;border-bottom:1px solid var(--ink)}
+td:first-child{font-weight:700}
+tr.aku td{background:var(--accent);font-weight:700}
+
+/* 6) Cetak atau simpan PDF */
+@media print{
+  #awal,#login,#siswa,.btn,select,label{display:none !important}
+  .layar{max-width:none;padding:0}
+  .tw{overflow:visible}
+  table.lebar{min-width:0}
+}
